@@ -2,6 +2,7 @@ package com.easyshopaccount.easyshopaccount.goodreceivenote.controller;
 
 import com.easyshopaccount.easyshopaccount.customresponse.ESAResponse;
 import com.easyshopaccount.easyshopaccount.goodreceivenote.dto.GoodReceiveNoteDto;
+import com.easyshopaccount.easyshopaccount.goodreceivenote.model.GoodReceiveNote;
 import com.easyshopaccount.easyshopaccount.goodreceivenote.service.GoodReceiveNoteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,8 +18,8 @@ public class GoodReceiveNoteController {
     GoodReceiveNoteService goodReceiveNoteService;
 
     @PostMapping("/save")
-    public ESAResponse<?> save(GoodReceiveNoteDto dto){
-        GoodReceiveNoteDto goodReceiveNoteDto= goodReceiveNoteService.save(dto);
+    public ESAResponse<?> save(@RequestBody GoodReceiveNote dto){
+        GoodReceiveNote goodReceiveNoteDto= goodReceiveNoteService.save(dto);
         return new ESAResponse<>(HttpStatus.OK,"Good Receive note save successfully.",goodReceiveNoteDto, LocalDateTime.now());
 
     }

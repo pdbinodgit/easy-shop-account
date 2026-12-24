@@ -16,7 +16,7 @@ public class GoodReceiveNoteDto {
     private String GRNNumber;
     private VendorInfo vendorInfo;
     private Double quantity;
-    private BigDecimal price;
+    private BigDecimal totalAmount;
     private List<GrnDetailsDto> grnDetailsDtos;
 
 }

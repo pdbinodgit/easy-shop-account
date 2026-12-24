@@ -21,12 +21,12 @@ public class GrnDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String grnNumber;
-    @ManyToOne
-    @JoinColumn(name = "productInfo_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_info_id")
     private ProductInfo productInfo;
     private double quantity;
     private BigDecimal price;
-    @ManyToOne
-
-    private GoodReceiveNote goodReceiveNote;
+   /* @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "good_receive_note_id")
+    private GoodReceiveNote goodReceiveNote;*/
 }

@@ -23,10 +23,11 @@ public class GoodReceiveNote {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String GRNNumber;
-    @OneToOne(cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vendor_info_id",referencedColumnName = "id")
     private VendorInfo vendorInfo;
-    @OneToMany(mappedBy = "goodReceiveNote",cascade = CascadeType.ALL,orphanRemoval = true,fetch = FetchType.LAZY)
+    @OneToMany(cascade = CascadeType.ALL,orphanRemoval = true,fetch = FetchType.LAZY)
+    @JoinColumn(name = "good_receive_note_id")
     private List<GrnDetails> grnDetailsList;
     private BigDecimal totalAmount;
     private LocalDate date;
