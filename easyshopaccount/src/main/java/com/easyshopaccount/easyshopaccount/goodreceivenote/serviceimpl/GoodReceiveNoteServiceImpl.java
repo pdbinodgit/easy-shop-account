@@ -14,6 +14,7 @@ import com.easyshopaccount.easyshopaccount.vendor.repository.VendorInfoRepositor
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -31,6 +32,7 @@ public class GoodReceiveNoteServiceImpl implements GoodReceiveNoteService {
     ProductInfoRepository productInfoRepository;
 
     @Override
+@Transactional(rollbackFor = Exception.class)
     public GoodReceiveNote save(GoodReceiveNote goodReceiveNote) {
         Random random=new Random();
         int number=random.nextInt(1000);
@@ -62,6 +64,7 @@ public class GoodReceiveNoteServiceImpl implements GoodReceiveNoteService {
                 throw new ESAException("Product does not exist.",HttpStatus.BAD_REQUEST,400);
 
             }
+            product.get().setQuantity((int) (product.get().getQuantity()+details.getQuantity()));
             d.setProductInfo(product.get());
             grnDetailsList.add(d);
         }

@@ -65,7 +65,7 @@ public class ProductInfoServiceImpl implements ProductInfoService {
         if (info.isPresent()){
             info.get().setProductName(dto.getProductName());
             info.get().setQuantity(dto.getQuantity());
-            info.get().setPrice(dto.getPrice());
+
         }
         productInfoRepository.save(info.get());
         return entityToDto(info.get());
@@ -76,7 +76,6 @@ public class ProductInfoServiceImpl implements ProductInfoService {
         productInfo.setId(dto.getId());
         productInfo.setProductCode(dto.getProductCode());
         productInfo.setProductName(dto.getProductName());
-        productInfo.setPrice(dto.getPrice());
         productInfo.setQuantity(dto.getQuantity());
         return productInfo;
     }
@@ -86,7 +85,6 @@ public class ProductInfoServiceImpl implements ProductInfoService {
         dto.setId(productInfo.getId());
         dto.setProductCode(productInfo.getProductCode());
         dto.setProductName(productInfo.getProductName());
-        dto.setPrice(productInfo.getPrice());
         dto.setQuantity(productInfo.getQuantity());
         return dto;
     }

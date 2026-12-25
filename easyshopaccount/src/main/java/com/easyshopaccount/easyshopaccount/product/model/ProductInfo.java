@@ -19,7 +19,5 @@ public class ProductInfo {
     private Long id;
     private String productCode;
     private String productName;
-    private BigDecimal price;
     private Integer quantity;
-
 }
